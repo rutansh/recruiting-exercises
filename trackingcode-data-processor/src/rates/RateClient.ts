@@ -1,7 +1,11 @@
 import * as Shippo from "shippo";
 import { ShippingAddress } from "./ShippingAddress";
 
-const shippo = Shippo("shippo_test_ff55fcc82742b5e5916e94a7ff574c4464b917cc");
+const token = process.env.SHIPPO_API_TOKEN;
+if (!token) {
+  throw new Error("Set SHIPPO_API_TOKEN before running the tracking processor");
+}
+const shippo = Shippo(token);
 
 export class RateClient {
 
